@@ -24,6 +24,30 @@
           "value": "若猜想成立，光滑部分两两不同的连续整数区间有统一的长度上界。该上界与光滑门槛之比可取趋于一，且与区间起点无关。"
         }
       },
+      "review": {
+        "boundary_cases": "A prime equal to the threshold is included. An integral upper endpoint is also included. A nonintegral upper endpoint admits integer indices up to its floor.",
+        "correspondence": {
+          "conclusion": "Two different positions in the specified block have equal smooth parts. Ordering the witnesses gives the strict order in the target.",
+          "correspondence": "The failure of pairwise distinctness is equivalent to the existence of the ordered pair in the target. The real upper endpoint bounds the last integer index inclusively.",
+          "definitions": "Equation one and its continuation on printed pages 353 and 354 split each positive integer into prime powers at or below the threshold and prime powers above it. The finite product retains the full exponent of each eligible prime.",
+          "hypotheses": "The margin is a positive real number. Its natural number cutoff is chosen before the threshold and the starting point, and the starting point lies above the threshold.",
+          "reviewer": "site-review-EUedb-fHhRtrgxIxR0raD88Dd4OwcNdr8f4xEHrlXgQ",
+          "scope": "The target covers the first sentence. The second sentence reports the Gordon and Erdős result at a larger length. The third sentence asks for a lower bound on distinct values in a block of length equal to the threshold.",
+          "source_statement": "The first sentence of the paragraph on printed page 355 beginning “Another old and related conjecture of mine” asks whether the smooth parts fail to be pairwise distinct for every positive margin once the threshold is sufficiently large."
+        },
+        "dependencies": "The frozen target uses Mathlib for real arithmetic, natural number factorization and finite products. It defines the smooth part directly for both arguments.",
+        "domains": "The margin ranges over real numbers. The cutoff, threshold, starting point and offsets range over natural numbers. The ordering ensures that the sampled integers are positive.",
+        "evidence": {
+          "audit_sha256": "2b88b757a183815866ae8eb881515f986fcad0ec2817067cadbb184f1497e460",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a396df65ee785976cc8ade1f456260afc7790bd7e63a39415445cfaae2bf2b4"
+        },
+        "nonvacuity": "Beyond any proposed cutoff, a threshold of at least two and its successor as a starting point are admissible. Every positive margin gives such a block at least two positions.",
+        "preparer": "site-publication-4ece28508a0794dbcee8148c6733a28b6eaff0f0",
+        "reviewer": "site-review-EUedb-fHhRtrgxIxR0raD88Dd4OwcNdr8f4xEHrlXgQ",
+        "source_sha256": "14744bb0c674a7904094907d34fa5badec71d3bfd22cba3ec2d6d21b9630d368",
+        "target_digest": "f9451a0a9c7887d634097b0b08233dd4a4825a1c20c092f9521bc77e365a6f33"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "4ece28508a0794dbcee8148c6733a28b6eaff0f0",
         "sha256": "14744bb0c674a7904094907d34fa5badec71d3bfd22cba3ec2d6d21b9630d368"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9451a0a9c7887d634097b0b08233dd4a4825a1c20c092f9521bc77e365a6f33"
     }
   }
