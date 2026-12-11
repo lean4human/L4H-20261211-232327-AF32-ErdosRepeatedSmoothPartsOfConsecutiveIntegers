@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, let $a_m(k)$ be the largest divisor of $m$ all of whose prime factors are at most $k$. With $v_p(m)$ denoting the exponent of $p$ in the prime factorization of $m$, this is\n\n$$a_m(k)=\\prod_{\\substack{p\\le k\\\\p\\ \\mathrm{prime}}}p^{v_p(m)}.$$",
+      "id": "smooth-part-definition",
+      "lean_fragment": "noncomputable def erdosSmoothPart (k m : ℕ) : ℕ :=\n  Finset.prod ((Finset.range (k + 1)).filter Nat.Prime) (fun p => p ^ m.factorization p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\varepsilon>0$, does there exist a natural number $k_0$ such that for all integers $n>k>k_0$",
+      "id": "uniform-threshold",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n    ∃ k₀ : ℕ, ∀ k n : ℕ, k₀ < k → k < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are integers $i,j$ satisfying the following?\n\n$$1\\le i<j\\le (1+\\varepsilon)k,\\qquad a_{n+i}(k)=a_{n+j}(k).$$",
+      "id": "ordered-indices",
+      "lean_fragment": "∃ i j : ℕ,\n        1 ≤ i ∧ i < j ∧ (j : ℝ) ≤ (1 + ε) * (k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$1\\le i<j\\le (1+\\varepsilon)k,\\qquad a_{n+i}(k)=a_{n+j}(k).$$",
+      "id": "repeated-value",
+      "lean_fragment": "erdosSmoothPart k (n + i) = erdosSmoothPart k (n + j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ece28508a0794dbcee8148c6733a28b6eaff0f0",
+  "reading": {
+    "en": {
+      "contribution": "The target defines smooth parts using prime factorization and asks every block of the specified length to contain a repeated value for every sufficiently large threshold and each given positive real margin.",
+      "credit": "Paul Erdős states his earlier conjecture in his 1985 paper. The next sentence credits Basil Gordon and Paul Erdős with obtaining a repetition in blocks of length asymptotic to twice the smoothness threshold.",
+      "motivation": "The conjecture asks whether the length of a block with pairwise distinct smooth parts stays asymptotically at most the smoothness threshold, uniformly in the starting point.",
+      "statement": "For every real $\\varepsilon>0$, does there exist a natural number $k_0$ such that for all integers $n>k>k_0$ there are integers $i,j$ satisfying the following?\n\n$$1\\le i<j\\le (1+\\varepsilon)k,\\qquad a_{n+i}(k)=a_{n+j}(k).$$",
+      "title": "Erdős’s conjecture on repeated smooth parts of consecutive integers"
+    },
+    "zh": {
+      "contribution": "形式化命题用素因数分解界定光滑部分。给定正实数余量，只要光滑门槛足够大，每个指定长度的区间都须出现一对相等的光滑部分。",
+      "credit": "Paul Erdős 在 1985 年的论文中将本题陈述为他早先提出的猜想。下一句将长度渐近为光滑门槛两倍时的重复结果归功于 Basil Gordon 和 Paul Erdős。",
+      "motivation": "Erdős 问，光滑门槛变大时，光滑部分两两不同的连续整数区间长度能否统一控制在渐近至多为光滑门槛的范围内。",
+      "statement": "对任意实数 $\\varepsilon>0$，是否存在自然数 $k_0$，使得对所有满足 $n>k>k_0$ 的整数 $n,k$，总能找到整数 $i,j$ 满足下式？\n\n$$1\\le i<j\\le (1+\\varepsilon)k,\\qquad a_{n+i}(k)=a_{n+j}(k).$$",
+      "title": "Erdős 关于连续整数的光滑部分出现重复的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232327-AF32-ErdosRepeatedSmoothPartsOfConsecutiveIntegers",
+  "review_scope": {
+    "boundary_cases": "A prime equal to the threshold is included. An integral upper endpoint is also included. A nonintegral upper endpoint admits integer indices up to its floor.",
+    "correspondence": {
+      "conclusion": "Two different positions in the specified block have equal smooth parts. Ordering the witnesses gives the strict order in the target.",
+      "correspondence": "The failure of pairwise distinctness is equivalent to the existence of the ordered pair in the target. The real upper endpoint bounds the last integer index inclusively.",
+      "definitions": "Equation one and its continuation on printed pages 353 and 354 split each positive integer into prime powers at or below the threshold and prime powers above it. The finite product retains the full exponent of each eligible prime.",
+      "hypotheses": "The margin is a positive real number. Its natural number cutoff is chosen before the threshold and the starting point, and the starting point lies above the threshold.",
+      "reviewer": "site-review-EUedb-fHhRtrgxIxR0raD88Dd4OwcNdr8f4xEHrlXgQ",
+      "scope": "The target covers the first sentence. The second sentence reports the Gordon and Erdős result at a larger length. The third sentence asks for a lower bound on distinct values in a block of length equal to the threshold.",
+      "source_statement": "The first sentence of the paragraph on printed page 355 beginning “Another old and related conjecture of mine” asks whether the smooth parts fail to be pairwise distinct for every positive margin once the threshold is sufficiently large."
+    },
+    "dependencies": "The frozen target uses Mathlib for real arithmetic, natural number factorization and finite products. It defines the smooth part directly for both arguments.",
+    "domains": "The margin ranges over real numbers. The cutoff, threshold, starting point and offsets range over natural numbers. The ordering ensures that the sampled integers are positive.",
+    "nonvacuity": "Beyond any proposed cutoff, a threshold of at least two and its successor as a starting point are admissible. Every positive margin gives such a block at least two positions.",
+    "preparer": "site-publication-4ece28508a0794dbcee8148c6733a28b6eaff0f0",
+    "reviewer": "site-review-EUedb-fHhRtrgxIxR0raD88Dd4OwcNdr8f4xEHrlXgQ",
+    "source_sha256": "14744bb0c674a7904094907d34fa5badec71d3bfd22cba3ec2d6d21b9630d368",
+    "target_digest": "f9451a0a9c7887d634097b0b08233dd4a4825a1c20c092f9521bc77e365a6f33"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 355, first sentence of the paragraph beginning “Another old and related conjecture of mine”. Equation one and its explanation on printed pages 353 and 354 define the smooth part.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős states this as an old conjecture on printed page 355. The next sentence credits a partial result to Basil Gordon and Paul Erdős.",
+    "revision": "4ece28508a0794dbcee8148c6733a28b6eaff0f0",
+    "sha256": "14744bb0c674a7904094907d34fa5badec71d3bfd22cba3ec2d6d21b9630d368"
+  },
+  "source_digest": "14744bb0c674a7904094907d34fa5badec71d3bfd22cba3ec2d6d21b9630d368",
+  "sources": {
+    "README.md": {
+      "sha256": "14744bb0c674a7904094907d34fa5badec71d3bfd22cba3ec2d6d21b9630d368"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The largest divisor of a positive integer whose prime factors are at most k. -/\nnoncomputable def erdosSmoothPart (k m : ℕ) : ℕ :=\n  Finset.prod ((Finset.range (k + 1)).filter Nat.Prime) (fun p => p ^ m.factorization p)\n\n/-- Erdős's conjecture on repeated smooth parts, printed page 355. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ k₀ : ℕ, ∀ k n : ℕ, k₀ < k → k < n →\n      ∃ i j : ℕ,\n        1 ≤ i ∧ i < j ∧ (j : ℝ) ≤ (1 + ε) * (k : ℝ) ∧\n          erdosSmoothPart k (n + i) = erdosSmoothPart k (n + j)\n",
+    "state": "preparing",
+    "target_digest": "f9451a0a9c7887d634097b0b08233dd4a4825a1c20c092f9521bc77e365a6f33"
+  },
+  "target_id": "proposition"
+}
