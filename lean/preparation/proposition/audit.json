@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range includes a prime equal to the threshold. The product is one when no eligible prime divides the sampled integer.",
+      "clause": "smooth-part-definition",
+      "conclusion": "The product gives the largest divisor supported on the eligible primes because those primes occur with their full exponents.",
+      "definitions": "The factorization exponent retains the full multiplicity of each prime at or below the threshold, as required by the unique decomposition.",
+      "dependencies": "Mathlib provides primality, factorization and finite products. The target explicitly defines the product of the selected prime powers.",
+      "hypotheses": "The sampled integers are positive because the start is above the threshold and the chosen offsets are positive.",
+      "nonvacuity": "Every positive integer has a prime factorization, so each admissible index has a definite smooth part.",
+      "quantifiers": "The smooth part is defined at every positive integer sampled in the block and at every natural smoothness threshold.",
+      "scope_and_credit": "The definition comes from equation one on printed page 353 and the text continuing at the top of page 354 in Erdős’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff and start restrictions are strict. The quantified margin includes arbitrarily small positive reals.",
+      "clause": "uniform-threshold",
+      "conclusion": "The same cutoff serves every eligible block. The witnessing pair can depend on the threshold and the start.",
+      "definitions": "The cutoff formalizes the paper’s threshold depending on the margin, and the smoothness parameter bounds the selected primes.",
+      "dependencies": "The cutoff, threshold and starting point use the natural number order. The margin uses the real number order.",
+      "hypotheses": "Strict positivity, the eventual lower threshold and the restriction on the starting point agree with the original conditions.",
+      "nonvacuity": "There are arbitrarily large natural thresholds above any proposed cutoff and starts above each such threshold.",
+      "quantifiers": "Every positive real margin has a single cutoff for all subsequent thresholds and all starts above those thresholds.",
+      "scope_and_credit": "Erdős’s first sentence on printed page 355 supplies the margin and cutoff. The setting on page 353 supplies the start restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint comparison includes equality. The integer offsets admitted by the real endpoint are those up to its floor.",
+      "clause": "ordered-indices",
+      "conclusion": "Both witnesses lie inside the paper’s interval, and their strict order makes the sampled positions distinct.",
+      "definitions": "The indices are offsets from the starting point. The upper bound is applied to the larger of the two offsets.",
+      "dependencies": "Mathlib supplies the natural number to real number coercion and real multiplication used in the endpoint comparison.",
+      "hypotheses": "The first index is at least one, the second is strictly larger, and the larger index is at most the real endpoint.",
+      "nonvacuity": "For every positive margin, a threshold of at least two places the first two indices in the permitted interval.",
+      "quantifiers": "After fixing an eligible threshold and start, the conclusion chooses two indices within that block.",
+      "scope_and_credit": "The inclusive upper endpoint is in Erdős’s first sentence on printed page 355, which expands the range from printed page 353.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both witnesses may have smooth part one. That equality also counts as a repetition in the original formulation.",
+      "clause": "repeated-value",
+      "conclusion": "Equal smooth parts at two distinct positions express precisely the failure of pairwise distinctness in the conjecture.",
+      "definitions": "The same smoothness threshold is used in the prime power product at the start plus each chosen index.",
+      "dependencies": "The equality uses the locally defined smooth part and ordinary equality of natural numbers.",
+      "hypotheses": "The witnessing indices lie within the same eligible block and are strictly ordered.",
+      "nonvacuity": "The condition on distinct positions prevents the tautological equality obtained by sampling a single position twice.",
+      "quantifiers": "For each admissible block, at least one ordered pair of distinct positions must witness the equality.",
+      "scope_and_credit": "Erdős claims the repetition in the first sentence. The second sentence credits Gordon and Erdős with the asymptotic length result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a396df65ee785976cc8ade1f456260afc7790bd7e63a39415445cfaae2bf2b4",
+  "repository": "lean4human/L4H-20261211-232327-AF32-ErdosRepeatedSmoothPartsOfConsecutiveIntegers",
+  "reviewer_operation": "site-review-EUedb-fHhRtrgxIxR0raD88Dd4OwcNdr8f4xEHrlXgQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of the paragraph on printed page 355 is the complete conjecture under review. Equation one on page 353, its continuation on page 354 and the preceding start restriction fix the definition and domain. The anchored clauses cover the full prime power valuation, the eventual uniform quantifiers, both endpoints and the strict order of the positions, and the required equality. The following sentences report a partial result and state an independent conjecture.",
+  "source_digest": "14744bb0c674a7904094907d34fa5badec71d3bfd22cba3ec2d6d21b9630d368",
+  "target_id": "proposition"
+}
